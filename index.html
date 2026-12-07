@@ -122,6 +122,13 @@
               "অ্যাডমিন ও ফিল্ড কর্মীর আলাদা লগইন"
             ],
             "publisher": { "@id": "https://kistiplus.com/#organization" },
+            "offers": {
+              "@type": "AggregateOffer",
+              "priceCurrency": "BDT",
+              "lowPrice": "500",
+              "highPrice": "1500",
+              "offerCount": "3"
+            },
             "sameAs": ["https://demo.kistiplus.com/"]
           },
           {
@@ -166,7 +173,7 @@
                 "name": "খরচ কত?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "সদস্য সংখ্যা ও প্রয়োজন অনুযায়ী প্যাকেজ ঠিক হয়। অর্ডার ফর্মে আপনার তথ্য দিন, আমরা প্যাকেজ ও খরচ জানাব।"
+                  "text": "মাসিক ফি সদস্য সংখ্যা অনুযায়ী ৳৫০০ থেকে ৳১,৫০০। প্রথম ২০টি সমিতির এককালীন সেটআপ ফি ফ্রি (সাধারণ মূল্য ৳২৫,০০০)।"
                 }
               }
             ]
@@ -236,6 +243,15 @@
     </style>
   </head>
   <body class="font-sans text-ink bg-white">
+    <div
+      class="bg-brand text-white text-center text-sm md:text-[15px] py-2 px-4"
+    >
+      ফাউন্ডিং পার্টনার অফার: প্রথম ২০টি সমিতির সেটআপ ফি ফ্রি (সাধারণ মূল্য
+      ৳২৫,০০০)।
+      <a href="#order" class="underline font-semibold whitespace-nowrap"
+        >সিট নিশ্চিত করুন →</a
+      >
+    </div>
     <!-- NAV -->
     <header
       class="sticky top-0 z-40 bg-white/85 backdrop-blur border-b border-gray-100"
@@ -261,6 +277,7 @@
           <a href="#features" class="hover:text-brand">সুবিধা</a>
           <a href="#roles" class="hover:text-brand">কে কী করে</a>
           <a href="#how" class="hover:text-brand">কীভাবে কাজ করে</a>
+          <a href="#pricing" class="hover:text-brand">মূল্য</a>
           <a href="#faq" class="hover:text-brand">প্রশ্নোত্তর</a>
         </nav>
         <div class="flex items-center gap-2">
@@ -272,7 +289,7 @@
           <a
             href="#order"
             class="px-4 py-2 rounded-full text-[15px] font-semibold bg-brand hover:bg-brand-dark text-white"
-            >অর্ডার করুন</a
+            >সিট নিশ্চিত করুন</a
           >
         </div>
       </div>
@@ -303,7 +320,7 @@
               <a
                 href="#order"
                 class="px-6 py-3.5 rounded-full bg-brand hover:bg-brand-dark text-white font-semibold"
-                >এখনই অর্ডার করুন</a
+                >সিট নিশ্চিত করুন</a
               >
               <a
                 href="#demo"
@@ -317,6 +334,7 @@
               <li>✓ ক্লাউড-ভিত্তিক, কিছু ইনস্টল করতে হয় না</li>
               <li>✓ মোবাইলে চলে</li>
               <li>✓ বাংলা ইন্টারফেস</li>
+              <li>✓ সেটআপ ফি ফ্রি (প্রথম ২০ সমিতি)</li>
             </ul>
           </div>
 
@@ -509,6 +527,55 @@
               কে কখন কী করেছে তার লগ থাকে। সদস্যের ছবি ও কাগজপত্র সংযুক্ত করা
               যায়।
             </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- INSIDE -->
+      <section id="inside" class="bg-gray-50 border-y border-gray-100">
+        <div class="max-w-6xl mx-auto px-5 py-20">
+          <h2 class="text-3xl md:text-4xl font-bold max-w-2xl">
+            ভেতরে কী কী আছে
+          </h2>
+          <p class="mt-3 text-gray-600 text-lg max-w-2xl">
+            সমিতির প্রতিদিনের কাজ যেভাবে চলে, সফটওয়্যার ঠিক সেভাবেই সাজানো।
+          </p>
+          <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div class="bg-white rounded-3xl border border-gray-100 p-6">
+              <h3 class="text-lg font-bold text-brand">সদস্য ও ঋণ</h3>
+              <ul class="mt-4 space-y-2.5 text-gray-700">
+                <li>✓ সদস্যের নাম, ঠিকানা, ছবি ও কাগজপত্র</li>
+                <li>✓ ঋণের পরিমাণ, সুদ ও মেয়াদ দিলে কিস্তির তালিকা তৈরি</li>
+                <li>✓ মাসিক বা সাপ্তাহিক কিস্তি</li>
+              </ul>
+            </div>
+            <div class="bg-white rounded-3xl border border-gray-100 p-6">
+              <h3 class="text-lg font-bold text-brand">আদায় ও অনুমোদন</h3>
+              <ul class="mt-4 space-y-2.5 text-gray-700">
+                <li>✓ ফিল্ড কর্মী মোবাইল থেকে জমা দেন</li>
+                <li>✓ টাকার অঙ্ক মিলিয়ে তবেই জমা</li>
+                <li>✓ অ্যাডমিন অনুমোদন বা প্রত্যাখ্যান করেন</li>
+                <li>✓ অনুমোদনের পরই হিসাবে ওঠে</li>
+              </ul>
+            </div>
+            <div class="bg-white rounded-3xl border border-gray-100 p-6">
+              <h3 class="text-lg font-bold text-brand">সঞ্চয় ও বকেয়া</h3>
+              <ul class="mt-4 space-y-2.5 text-gray-700">
+                <li>✓ সদস্যের সঞ্চয় জমা</li>
+                <li>✓ মেয়াদ শেষে ফেরতযোগ্য টাকা</li>
+                <li>✓ কার কত বকেয়া, এক তালিকায়</li>
+                <li>✓ সর্বশেষ কবে জমা দিয়েছেন</li>
+              </ul>
+            </div>
+            <div class="bg-white rounded-3xl border border-gray-100 p-6">
+              <h3 class="text-lg font-bold text-brand">হিসাব ও নিরাপত্তা</h3>
+              <ul class="mt-4 space-y-2.5 text-gray-700">
+                <li>✓ বিনিয়োগ, খরচ, মূলধন ও নিট মুনাফা</li>
+                <li>✓ কে কখন কী করেছে তার লগ</li>
+                <li>✓ কারণ ও পাসওয়ার্ড দিয়ে ভুল এন্ট্রি বাতিল</li>
+                <li>✓ অ্যাডমিন ও কর্মীর আলাদা লগইন</li>
+              </ul>
+            </div>
           </div>
         </div>
       </section>
@@ -778,8 +845,104 @@
           <a
             href="#order"
             class="inline-block mt-5 font-semibold text-brand hover:underline"
-            >পছন্দ হলে এখনই অর্ডার করুন →</a
+            >পছন্দ হলে সিট নিশ্চিত করুন →</a
           >
+        </div>
+      </section>
+
+      <!-- PRICING -->
+      <section id="pricing" class="max-w-6xl mx-auto px-5 py-20 scroll-mt-16">
+        <div class="max-w-2xl">
+          <h2 class="text-3xl md:text-4xl font-bold">সহজ ও স্বচ্ছ মূল্য</h2>
+          <p class="mt-3 text-gray-600 text-lg">
+            লুকানো খরচ নেই। এক বার সেটআপ, তারপর শুধু মাসিক ফি।
+          </p>
+        </div>
+        <div class="mt-10 grid lg:grid-cols-5 gap-6 items-start">
+          <div
+            class="lg:col-span-2 rounded-[2rem] bg-brand-soft border border-red-100 p-8"
+          >
+            <span
+              class="inline-block text-sm font-semibold text-brand bg-white border border-red-100 rounded-full px-3 py-1"
+              >ফাউন্ডিং পার্টনার অফার</span
+            >
+            <div class="mt-4 text-gray-600">এককালীন সেটআপ ফি</div>
+            <div class="flex items-end gap-3">
+              <span class="text-5xl font-bold text-brand">৳০</span
+              ><span class="text-xl text-gray-400 line-through mb-1"
+                >৳২৫,০০০</span
+              >
+            </div>
+            <p class="mt-2 font-semibold">প্রথম ২০টি সমিতির জন্য</p>
+            <ul class="mt-5 space-y-2.5 text-gray-800">
+              <li>✓ সম্পূর্ণ সেটআপ আমরা করে দিই</li>
+              <li>✓ আপনার সমিতির সুদ ও মেয়াদের নিয়ম অনুযায়ী সাজানো</li>
+              <li>✓ অ্যাডমিন ও ফিল্ড কর্মীর অ্যাকাউন্ট তৈরি</li>
+              <li>✓ অনলাইনে ব্যবহার শিখিয়ে দেওয়া</li>
+              <li>✓ ১২ মাস মাসিক ফি অপরিবর্তিত</li>
+            </ul>
+            <p class="mt-5 text-sm text-gray-600">
+              আগে আসলে আগে সুযোগ। ২০টি সিট পূর্ণ হলে অফার বন্ধ হয়ে যাবে এবং
+              সাধারণ সেটআপ ফি ৳২৫,০০০ প্রযোজ্য হবে।
+            </p>
+            <a
+              href="#order"
+              class="mt-6 inline-block px-6 py-3.5 rounded-full bg-brand hover:bg-brand-dark text-white font-semibold"
+              >সিট নিশ্চিত করুন</a
+            >
+          </div>
+          <div class="lg:col-span-3">
+            <div class="text-sm font-semibold text-gray-500">
+              মাসিক ফি (সদস্য সংখ্যা অনুযায়ী)
+            </div>
+            <div class="mt-3 grid sm:grid-cols-3 gap-4">
+              <div class="rounded-3xl border border-gray-200 bg-white p-6">
+                <div class="text-sm font-semibold text-brand">স্টার্টার</div>
+                <div class="mt-1 text-gray-600">৩০০ জন সদস্য পর্যন্ত</div>
+                <div class="mt-4 text-3xl font-bold">
+                  ৳৫০০<span class="text-base font-medium text-gray-500">
+                    / মাস</span
+                  >
+                </div>
+              </div>
+              <div class="rounded-3xl border border-gray-200 bg-white p-6">
+                <div class="text-sm font-semibold text-brand">
+                  স্ট্যান্ডার্ড
+                </div>
+                <div class="mt-1 text-gray-600">৩০১ থেকে ১,০০০ জন</div>
+                <div class="mt-4 text-3xl font-bold">
+                  ৳৮০০<span class="text-base font-medium text-gray-500">
+                    / মাস</span
+                  >
+                </div>
+              </div>
+              <div class="rounded-3xl border border-gray-200 bg-white p-6">
+                <div class="text-sm font-semibold text-brand">প্রো</div>
+                <div class="mt-1 text-gray-600">১,০০১ থেকে ৩,০০০ জন</div>
+                <div class="mt-4 text-3xl font-bold">
+                  ৳১,৫০০<span class="text-base font-medium text-gray-500">
+                    / মাস</span
+                  >
+                </div>
+              </div>
+            </div>
+            <p class="mt-4 text-gray-600">
+              ৩,০০০ এর বেশি সদস্য হলে সরাসরি কথা বলে ঠিক করব।
+            </p>
+            <div class="mt-6 rounded-3xl border border-gray-100 bg-gray-50 p-6">
+              <div class="font-semibold">মাসিক ফিতে যা যা আছে</div>
+              <div class="mt-3 grid sm:grid-cols-2 gap-2 text-gray-700">
+                <div>✓ ক্লাউড হোস্টিং</div>
+                <div>✓ দৈনিক ব্যাকআপ</div>
+                <div>✓ নতুন ফিচার ও আপডেট</div>
+                <div>✓ হোয়াটসঅ্যাপে সাপোর্ট</div>
+              </div>
+            </div>
+            <p class="mt-4 text-sm text-gray-500">
+              অতিরিক্ত কাস্টমাইজেশন বা পুরোনো খাতার তথ্য সফটওয়্যারে তোলার কাজ
+              সেটআপের অংশ নয়। দরকার হলে আগে জানিয়ে আলাদা খরচ ঠিক করা হবে।
+            </p>
+          </div>
         </div>
       </section>
 
@@ -790,12 +953,36 @@
         >
           <div class="text-white">
             <h2 class="text-3xl md:text-4xl font-bold leading-tight">
-              আজই আপনার সমিতিতে<br />কিস্তিপ্লাস চালু করুন
+              ফাউন্ডিং পার্টনার হিসেবে<br />আপনার সিট নিশ্চিত করুন
             </h2>
             <p class="mt-4 text-gray-400 text-lg">
-              ফর্মটি পূরণ করে অর্ডার জমা দিন। আমরা আপনার সাথে যোগাযোগ করে
-              প্যাকেজ ও সেটআপ চূড়ান্ত করব।
+              প্রথম ২০টি সমিতির সেটআপ ফি ফ্রি। আবেদন আগে আসলে আগে দেখা হবে। সব
+              আবেদন আমরা যাচাই করে নিশ্চিত করব, তাই ফর্ম জমা দেওয়া মানেই সিট
+              নিশ্চিত নয়।
             </p>
+            <ul class="mt-6 space-y-3 text-gray-200">
+              <li class="flex gap-3">
+                <span
+                  class="w-7 h-7 shrink-0 rounded-full bg-brand text-white grid place-items-center text-sm font-bold"
+                  >১</span
+                ><span>ফর্ম জমা দিন</span>
+              </li>
+              <li class="flex gap-3">
+                <span
+                  class="w-7 h-7 shrink-0 rounded-full bg-brand text-white grid place-items-center text-sm font-bold"
+                  >২</span
+                ><span
+                  >আমরা হোয়াটসঅ্যাপে যোগাযোগ করে আপনার সমিতি যাচাই ও সিট
+                  নিশ্চিত করব</span
+                >
+              </li>
+              <li class="flex gap-3">
+                <span
+                  class="w-7 h-7 shrink-0 rounded-full bg-brand text-white grid place-items-center text-sm font-bold"
+                  >৩</span
+                ><span>সেটআপ শেষে আপনার সমিতি চালু</span>
+              </li>
+            </ul>
             <a
               id="wa"
               href="https://wa.me/8801765692886?text=হ্যালো%20কিস্তিপ্লাস%20টিম,%20আমি%20আমার%20সমিতিতে%20কিস্তিপ্লাস%20চালু%20করতে%20চাই।"
@@ -820,8 +1007,9 @@
             <input
               type="hidden"
               name="subject"
-              value="নতুন অর্ডার / লিড ফর্ম সাবমিশন"
+              value="নতুন ফাউন্ডিং পার্টনার আবেদন (কিস্তিপ্লাস)"
             />
+            <input type="hidden" name="source" value="" />
             <input
               type="checkbox"
               name="botcheck"
@@ -831,15 +1019,12 @@
               aria-hidden="true"
               style="display: none"
             />
-
             <div>
               <label
                 for="f-name"
                 class="block text-[15px] text-gray-600 mb-1.5 ml-1"
-              >
-                আপনার নাম *
-              </label>
-              <input
+                >আপনার নাম *</label
+              ><input
                 id="f-name"
                 name="name"
                 class="field"
@@ -848,105 +1033,118 @@
                 placeholder="যেমন: আব্দুল করিম"
               />
             </div>
-
             <div>
               <label
-                for="f-phone"
+                for="f-wa"
                 class="block text-[15px] text-gray-600 mb-1.5 ml-1"
-              >
-                মোবাইল নম্বর *
-              </label>
-              <input
-                id="f-phone"
-                name="phone"
-                type="tel"
-                inputmode="numeric"
+                >হোয়াটসঅ্যাপ নম্বর *</label
+              ><input
+                id="f-wa"
+                name="whatsapp"
                 class="field"
                 required
+                type="tel"
+                inputmode="numeric"
                 autocomplete="tel"
                 placeholder="০১৭XXXXXXXX"
               />
             </div>
-
             <div>
               <label
                 for="f-org"
                 class="block text-[15px] text-gray-600 mb-1.5 ml-1"
-              >
-                সমিতি / সংস্থার নাম
-              </label>
-              <input
+                >সমিতি / সংস্থার নাম *</label
+              ><input
                 id="f-org"
                 name="organization"
                 class="field"
+                required
                 autocomplete="organization"
               />
             </div>
-
+            <div>
+              <label
+                for="f-district"
+                class="block text-[15px] text-gray-600 mb-1.5 ml-1"
+                >জেলা</label
+              ><input id="f-district" name="district" class="field" />
+            </div>
+            <div>
+              <label
+                for="f-type"
+                class="block text-[15px] text-gray-600 mb-1.5 ml-1"
+                >সংস্থার ধরন</label
+              ><select id="f-type" name="org_type" class="field">
+                <option value="">বাছাই করুন</option>
+                <option>সমিতি</option>
+                <option>সমবায়</option>
+                <option>ক্ষুদ্রঋণ এনজিও</option>
+                <option>অন্য</option>
+              </select>
+            </div>
             <div>
               <label
                 for="f-size"
                 class="block text-[15px] text-gray-600 mb-1.5 ml-1"
-              >
-                সদস্য সংখ্যা
-              </label>
-              <select id="f-size" name="members" class="field">
+                >সদস্য সংখ্যা</label
+              ><select id="f-size" name="members" class="field">
                 <option value="">বাছাই করুন</option>
-                <option>১০০ এর কম</option>
-                <option>১০০–৫০০</option>
-                <option>৫০০–২০০০</option>
-                <option>২০০০ এর বেশি</option>
+                <option>৩০০ পর্যন্ত</option>
+                <option>৩০১–১,০০০</option>
+                <option>১,০০১–৩,০০০</option>
+                <option>৩,০০০ এর বেশি</option>
               </select>
             </div>
-
             <div>
               <label
-                for="f-start"
+                for="f-method"
                 class="block text-[15px] text-gray-600 mb-1.5 ml-1"
-              >
-                কবে থেকে শুরু করতে চান?
-              </label>
-              <select id="f-start" name="start_time" class="field">
+                >এখন হিসাব কীভাবে রাখেন?</label
+              ><select id="f-method" name="current_method" class="field">
                 <option value="">বাছাই করুন</option>
-                <option>এখনই</option>
-                <option>এক মাসের মধ্যে</option>
-                <option>আগে আরও জানতে চাই</option>
+                <option>হাতের খাতা</option>
+                <option>এক্সেল</option>
+                <option>অন্য সফটওয়্যার</option>
               </select>
             </div>
-
             <div>
               <label
                 for="f-msg"
                 class="block text-[15px] text-gray-600 mb-1.5 ml-1"
-              >
-                কিছু জানাতে চান?
-              </label>
-              <textarea
+                >কিছু জানাতে চান?</label
+              ><textarea
                 id="f-msg"
                 name="message"
                 rows="3"
                 class="field"
               ></textarea>
             </div>
-
+            <label class="flex gap-3 items-start text-sm text-gray-600"
+              ><input
+                id="f-consent"
+                name="consent"
+                type="checkbox"
+                value="yes"
+                class="mt-1 w-4 h-4 accent-[#cc4a3a]"
+              /><span
+                >আমি হোয়াটসঅ্যাপে কিস্তিপ্লাসের যোগাযোগে সম্মতি দিচ্ছি।
+                <a href="#terms" class="underline">গোপনীয়তা নীতি</a></span
+              ></label
+            >
             <!-- hCaptcha widget (loaded by https://web3forms.com/client/script.js at the end of the page) -->
-
             <div class="h-captcha" data-captcha="true"></div>
-
-            <!-- Status Message -->
             <p
               id="formMsg"
               class="min-h-6 text-[15px]"
               role="status"
               aria-live="polite"
             ></p>
-
             <button
               id="submitBtn"
               type="submit"
               class="w-full py-3.5 rounded-full bg-brand hover:bg-brand-dark text-white font-semibold text-[16px] disabled:opacity-60"
             >
-              অর্ডার জমা দিন
+              আবেদন জমা দিন
             </button>
           </form>
         </div>
@@ -1018,10 +1216,128 @@
               খরচ কত?<span class="chev transition text-brand">▾</span>
             </summary>
             <p class="mt-3 text-gray-600">
-              সদস্য সংখ্যা ও প্রয়োজন অনুযায়ী প্যাকেজ ঠিক হয়। অর্ডার ফর্মে
-              আপনার তথ্য দিন, আমরা প্যাকেজ ও খরচ জানাব।
+              মাসিক ফি সদস্য সংখ্যা অনুযায়ী ৩০০ জন পর্যন্ত ৳৫০০, ১,০০০ জন
+              পর্যন্ত ৳৮০০, ৩,০০০ জন পর্যন্ত ৳১,৫০০। এককালীন সেটআপ ফি সাধারণত
+              ৳২৫,০০০, তবে প্রথম ২০টি সমিতির জন্য ফ্রি।
             </p>
           </details>
+          <details class="py-5">
+            <summary
+              class="flex justify-between items-center font-semibold text-lg"
+            >
+              অফারটা কীভাবে কাজ করে?<span class="chev transition text-brand"
+                >▾</span
+              >
+            </summary>
+            <p class="mt-3 text-gray-600">
+              প্রথম ২০টি সমিতির জন্য সেটআপ ফি ফ্রি। আগে আসলে আগে সুযোগ, তবে আমরা
+              আবেদন যাচাই করে সিট নিশ্চিত করি। মাসিক ফি সব ক্ষেত্রেই প্রযোজ্য।
+            </p>
+          </details>
+          <details class="py-5">
+            <summary
+              class="flex justify-between items-center font-semibold text-lg"
+            >
+              আমার তথ্যের মালিক কে? বন্ধ করলে কী হয়?<span
+                class="chev transition text-brand"
+                >▾</span
+              >
+            </summary>
+            <p class="mt-3 text-gray-600">
+              তথ্যের মালিক আপনার সমিতি। চাইলে যেকোনো সময় সেবা বন্ধ করতে পারেন,
+              ৩০ দিন আগে জানালেই হবে। বন্ধের পর ৩০ দিন আপনার তথ্যের কপি নেওয়া
+              যাবে।
+            </p>
+          </details>
+        </div>
+      </section>
+      <!-- TERMS -->
+      <section
+        id="terms"
+        class="bg-gray-50 border-t border-gray-100 scroll-mt-16"
+      >
+        <div class="max-w-3xl mx-auto px-5 py-20">
+          <h2 class="text-3xl font-bold text-center">শর্তাবলী ও গোপনীয়তা</h2>
+          <div class="mt-8 divide-y divide-gray-200 border-y border-gray-200">
+            <details class="py-5">
+              <summary
+                class="flex justify-between items-center font-semibold text-lg"
+              >
+                অফারের নিয়ম<span class="chev transition text-brand">▾</span>
+              </summary>
+              <p class="mt-3 text-gray-600">
+                প্রথম ২০টি সমিতি সেটআপ ফি ফ্রি পাবে। আগে আসলে আগে সুযোগ, তবে
+                আমরা আবেদন যাচাই করে নির্বাচন করি। ফর্ম জমা দেওয়া সিট নিশ্চিতের
+                গ্যারান্টি নয়; নিশ্চিতকরণ হোয়াটসঅ্যাপে জানানো হবে। সিট পূর্ণ
+                হলে অফার বন্ধ হবে।
+              </p>
+            </details>
+            <details class="py-5">
+              <summary
+                class="flex justify-between items-center font-semibold text-lg"
+              >
+                মূল্য ও পেমেন্ট<span class="chev transition text-brand">▾</span>
+              </summary>
+              <p class="mt-3 text-gray-600">
+                সেটআপ ফি ফ্রি শুধু অফারের সিটে। মাসিক ফি সব ক্ষেত্রে প্রযোজ্য
+                এবং মাসের শুরুতে পরিশোধ্য। অফারের সমিতির জন্য ১২ মাস মাসিক ফি
+                অপরিবর্তিত থাকবে। কাস্টমাইজেশন ও পুরোনো তথ্য তোলার কাজ আগে
+                জানিয়ে আলাদা খরচে করা হয়।
+              </p>
+            </details>
+            <details class="py-5">
+              <summary
+                class="flex justify-between items-center font-semibold text-lg"
+              >
+                আপনার তথ্য ও গোপনীয়তা<span class="chev transition text-brand"
+                  >▾</span
+                >
+              </summary>
+              <p class="mt-3 text-gray-600">
+                সমিতির সব তথ্যের মালিক সমিতি নিজেই। আমরা কারও তথ্য বিক্রি বা
+                তৃতীয় পক্ষকে দিই না। সাপোর্টের প্রয়োজনে আপনার অনুমতিতেই তথ্য
+                দেখা হয়। তথ্য জার্মানির ক্লাউড সার্ভারে থাকে এবং নিয়মিত
+                ব্যাকআপ রাখা হয়।
+              </p>
+            </details>
+            <details class="py-5">
+              <summary
+                class="flex justify-between items-center font-semibold text-lg"
+              >
+                ফর্মের তথ্য<span class="chev transition text-brand">▾</span>
+              </summary>
+              <p class="mt-3 text-gray-600">
+                ফর্মে দেওয়া নাম, হোয়াটসঅ্যাপ নম্বর ও সংস্থার তথ্য শুধু আপনার
+                সাথে যোগাযোগ ও অফার জানানোর জন্য ব্যবহার হয়। হোয়াটসঅ্যাপে
+                বার্তা বন্ধ করতে বললেই বন্ধ করা হবে। ফর্ম প্রসেসিংয়ে Web3Forms
+                ও স্প্যাম ঠেকাতে hCaptcha ব্যবহার করা হয়।
+              </p>
+            </details>
+            <details class="py-5">
+              <summary
+                class="flex justify-between items-center font-semibold text-lg"
+              >
+                সেবা বন্ধ করা<span class="chev transition text-brand">▾</span>
+              </summary>
+              <p class="mt-3 text-gray-600">
+                যেকোনো সময় ৩০ দিন আগে জানিয়ে সেবা বন্ধ করা যায়। বন্ধের পর ৩০
+                দিন আপনার তথ্যের কপি নেওয়া যাবে, এরপর সার্ভার থেকে মুছে ফেলা
+                হয়।
+              </p>
+            </details>
+            <details class="py-5">
+              <summary
+                class="flex justify-between items-center font-semibold text-lg"
+              >
+                দায়িত্বের সীমা<span class="chev transition text-brand">▾</span>
+              </summary>
+              <p class="mt-3 text-gray-600">
+                কিস্তিপ্লাস হিসাব রাখার একটি টুল। এমআরএ, সমবায় অধিদপ্তরসহ
+                প্রযোজ্য আইন ও নিয়ম মানার দায়িত্ব সমিতির নিজের। ইন্টারনেট বা
+                সার্ভার প্রদানকারীর সমস্যায় সাময়িক বিঘ্ন ঘটতে পারে।
+              </p>
+            </details>
+          </div>
         </div>
       </section>
     </main>
@@ -1031,7 +1347,19 @@
         class="max-w-6xl mx-auto px-5 py-8 flex flex-col sm:flex-row justify-between gap-3 text-sm text-gray-500"
       >
         <span>© <span id="yr"></span> কিস্তিপ্লাস। সর্বস্বত্ব সংরক্ষিত।</span>
-        <span>সমিতি ও ক্ষুদ্রঋণ ম্যানেজমেন্ট সফটওয়্যার</span>
+        <span class="sm:text-right"
+          >কিস্তিপ্লাস
+          <a
+            href="https://thirdbracket.co.uk/"
+            target="_blank"
+            rel="noopener"
+            class="font-semibold hover:text-brand"
+            >থার্ড ব্র্যাকেট (Third Bracket)</a
+          >-এর একটি পণ্য। থার্ড ব্র্যাকেট একটি ট্রেড লাইসেন্সধারী সফটওয়্যার
+          কোম্পানি।<br /><a href="#terms" class="underline hover:text-brand"
+            >শর্তাবলী ও গোপনীয়তা</a
+          ></span
+        >
       </div>
     </footer>
 
@@ -1059,6 +1387,9 @@
       const msg = document.getElementById("formMsg");
       const btn = document.getElementById("submitBtn");
       const btnText = btn.textContent.trim();
+      // campaign tracking: kistiplus.com/?src=email1
+      form.querySelector("[name=source]").value =
+        new URLSearchParams(location.search).get("src") || "direct";
       const bnDigits = (s) =>
         s.replace(/[০-৯]/g, (d) => "০১২৩৪৫৬৭৮৯".indexOf(d));
       const show = (t, ok) => {
@@ -1073,16 +1404,22 @@
 
         if (fd.get("botcheck")) return; // honeypot ticked: bot, drop silently
 
+        if (!String(fd.get("organization") || "").trim())
+          return show("অনুগ্রহ করে সমিতি বা সংস্থার নাম লিখুন।", false);
+
         if (!String(fd.get("name") || "").trim())
           return show("অনুগ্রহ করে আপনার নাম লিখুন।", false);
 
-        const phone = bnDigits(String(fd.get("phone") || "")).replace(
+        const phone = bnDigits(String(fd.get("whatsapp") || "")).replace(
           /[\s-]/g,
           "",
         );
         if (!/^(\+?88)?01[3-9]\d{8}$/.test(phone))
-          return show("সঠিক মোবাইল নম্বর দিন (যেমন ০১৭XXXXXXXX)।", false);
-        fd.set("phone", phone);
+          return show("সঠিক হোয়াটসঅ্যাপ নম্বর দিন (যেমন ০১৭XXXXXXXX)।", false);
+        fd.set("whatsapp", phone);
+
+        if (!fd.get("consent"))
+          return show("হোয়াটসঅ্যাপে যোগাযোগের সম্মতি দিন।", false);
 
         // hCaptcha token is filled by the widget into this hidden textarea
         if (!fd.get("h-captcha-response"))
@@ -1102,7 +1439,7 @@
           form.reset();
           if (window.hcaptcha) window.hcaptcha.reset();
           show(
-            "ধন্যবাদ! আপনার অর্ডার পেয়েছি। আমরা শিগগিরই যোগাযোগ করব।",
+            "ধন্যবাদ! আপনার আবেদন পেয়েছি। আমরা হোয়াটসঅ্যাপে যোগাযোগ করে সিট নিশ্চিত করব।",
             true,
           );
         } catch {
