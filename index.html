@@ -240,16 +240,98 @@
       details[open] .chev {
         transform: rotate(180deg);
       }
+
+      /* dashboard previews (same look as the live demo) */
+      .dp-hero {
+        background: linear-gradient(135deg, #cc4a3a 0%, #a93a2c 100%);
+        color: #fff;
+        border-radius: 20px;
+        padding: 16px 16px 12px;
+        position: relative;
+        overflow: hidden;
+      }
+      .dp-hero::after {
+        content: "";
+        position: absolute;
+        right: -50px;
+        top: -50px;
+        width: 160px;
+        height: 160px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.08);
+        pointer-events: none;
+      }
+      .dp-chip {
+        background: rgba(255, 255, 255, 0.18);
+        border-radius: 999px;
+        padding: 5px 11px;
+        font-size: 13px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .dp-kpi {
+        background: var(--bg);
+        border: 1px solid rgba(0, 0, 0, 0.05);
+        border-radius: 16px;
+        padding: 12px;
+        min-width: 0;
+        color: #111;
+      }
+      .dp-ic {
+        width: 32px;
+        height: 32px;
+        border-radius: 10px;
+        background: #fff;
+        color: var(--fg);
+        display: grid;
+        place-items: center;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+      }
+      .dp-card {
+        background: #fff;
+        border: 1px solid #e2e6ec;
+        border-radius: 16px;
+      }
+      .dp-bar {
+        height: 7px;
+        background: #f1f3f5;
+        border-radius: 999px;
+        overflow: hidden;
+      }
+      .dp-bar i {
+        display: block;
+        height: 100%;
+        background: linear-gradient(90deg, #cc4a3a, #e5806f);
+        border-radius: 999px;
+      }
+      /* FAQ / terms tabs */
+      .tabbtn {
+        padding: 12px 18px;
+        border-radius: 16px;
+        border: 1px solid #e2e6ec;
+        background: #fff;
+        font-weight: 600;
+        text-align: left;
+        color: #4b5563;
+      }
+      .tabbtn:hover {
+        border-color: #cc4a3a;
+      }
+      .tabbtn.on {
+        background: #fff1ef;
+        border-color: #f2a99a;
+        color: #cc4a3a;
+      }
     </style>
   </head>
   <body class="font-sans text-ink bg-white">
     <div
-      class="bg-brand text-white text-center text-sm md:text-[15px] py-2 px-4"
+      class="bg-orange-50 text-brand-dark text-center text-sm md:text-[15px] py-2 px-4"
     >
-      ফাউন্ডিং পার্টনার অফার: প্রথম ২০টি সমিতির সেটআপ ফি ফ্রি (সাধারণ মূল্য
-      ৳২৫,০০০)।
+      বিশেষ অফার: প্রথম ২০টি সমিতির জন্য সেটআপ ফি সম্পূর্ণ ফ্রি (রেগুলার চার্জ
+      ৳১৫,০০০)
       <a href="#order" class="underline font-semibold whitespace-nowrap"
-        >সিট নিশ্চিত করুন →</a
+        >অফারটি লুফে নিন →</a
       >
     </div>
     <!-- NAV -->
@@ -289,7 +371,7 @@
           <a
             href="#order"
             class="px-4 py-2 rounded-full text-[15px] font-semibold bg-brand hover:bg-brand-dark text-white"
-            >সিট নিশ্চিত করুন</a
+            >ফ্রি-তে শুরু করুন</a
           >
         </div>
       </div>
@@ -320,7 +402,7 @@
               <a
                 href="#order"
                 class="px-6 py-3.5 rounded-full bg-brand hover:bg-brand-dark text-white font-semibold"
-                >সিট নিশ্চিত করুন</a
+                >ফ্রি-তে শুরু করুন</a
               >
               <a
                 href="#demo"
@@ -338,70 +420,251 @@
             </ul>
           </div>
 
-          <!-- phone mock (pure CSS/HTML) -->
-          <div class="relative mx-auto w-full max-w-[340px]">
+          <!-- dashboard preview (same look as the live demo) -->
+          <div class="relative mx-auto w-full max-w-[560px]">
             <div
               class="absolute -inset-6 bg-brand/10 rounded-[3rem] blur-2xl"
             ></div>
             <div
-              class="relative rounded-[2.2rem] border-[10px] border-ink bg-[#f8f9fb] shadow-2xl overflow-hidden"
+              class="relative rounded-3xl border border-gray-200 bg-[#f8f9fb] shadow-2xl overflow-hidden"
             >
               <div
                 class="bg-white px-4 py-3 border-b border-gray-100 flex justify-between items-center"
               >
-                <span class="font-bold">কিস্তিপ্লাস</span
+                <span class="flex items-center gap-2 font-bold"
+                  ><svg
+                    viewBox="0 0 1024 1024"
+                    class="w-5 h-5"
+                    aria-hidden="true"
+                  >
+                    <path
+                      transform="matrix(0 5.4377 -3.5136 0 1034.5 4.733)"
+                      d="m-0.8704 138.12 59.656 156.14 69.172 0.17399 59.486-156.33h-187.93c-0.12714 0.00444-0.25398 0-0.38037 0l-0.0025143 0.02056zm1.1034-31.605h119.54l-59.768-103.52-59.767 103.52z"
+                      fill="#cc4a3a"
+                    /></svg
+                  >কিস্তিপ্লাস</span
                 ><span class="text-xs text-gray-400">অ্যাডমিন</span>
               </div>
               <div class="p-4 space-y-3">
+                <div class="dp-hero">
+                  <div
+                    class="flex justify-between items-start gap-3 relative z-[1]"
+                  >
+                    <div>
+                      <div class="text-[13px] opacity-90">
+                        মোট আদায় (কিস্তি ও সঞ্চয়)
+                      </div>
+                      <div class="text-3xl font-bold leading-tight mt-1">
+                        ৳১২৪,৫০০
+                      </div>
+                    </div>
+                    <span class="dp-chip">আজ ৳১২,৫০০</span>
+                  </div>
+                  <div class="relative z-[1] mt-3">
+                    <svg
+                      viewBox="0 0 120 110"
+                      preserveAspectRatio="none"
+                      aria-hidden="true"
+                      style="display: block; width: 100%; height: 84px"
+                    >
+                      <defs>
+                        <linearGradient id="sg1" x1="0" x2="0" y1="0" y2="1">
+                          <stop
+                            offset="0"
+                            stop-color="#fff"
+                            stop-opacity=".3"
+                          />
+                          <stop offset="1" stop-color="#fff" stop-opacity="0" />
+                        </linearGradient>
+                      </defs>
+                      <path
+                        d="M0,60.3 C12,60.3 12,43 24,43 C36,43 36,50.6 48,50.6 C60,50.6 60,25.6 72,25.6 C84,25.6 84,34.3 96,34.3 C108,34.3 108,6 120,6 L120,110 L0,110 Z"
+                        fill="url(#sg1)"
+                      />
+                      <path
+                        d="M0,60.3 C12,60.3 12,43 24,43 C36,43 36,50.6 48,50.6 C60,50.6 60,25.6 72,25.6 C84,25.6 84,34.3 96,34.3 C108,34.3 108,6 120,6"
+                        fill="none"
+                        stroke="#fff"
+                        stroke-width="3"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        vector-effect="non-scaling-stroke"
+                      />
+                    </svg>
+                  </div>
+                  <div
+                    class="flex justify-between text-[12px] opacity-90 mt-1 relative z-[1]"
+                  >
+                    <span>জুলাই</span><span>আগস্ট</span><span>সেপ্টে</span
+                    ><span>অক্টো</span><span>নভে</span><span>ডিসে</span>
+                  </div>
+                </div>
                 <div class="grid grid-cols-2 gap-2.5">
-                  <div class="bg-white border border-gray-100 rounded-2xl p-3">
-                    <div class="text-xs text-gray-500">আজকের আদায়</div>
-                    <div class="text-xl font-bold mt-1">৳১২,৫০০</div>
-                  </div>
-                  <div class="bg-white border border-gray-100 rounded-2xl p-3">
-                    <div class="text-xs text-gray-500">মোট সদস্য</div>
-                    <div class="text-xl font-bold mt-1">৩২৪</div>
-                  </div>
-                </div>
-                <div class="bg-white border border-gray-100 rounded-2xl p-3">
-                  <div class="flex justify-between text-sm">
-                    <b>রহিমা বেগম</b
-                    ><span
-                      class="text-xs px-2 py-0.5 rounded-full bg-amber-100 text-amber-700"
-                      >অপেক্ষমাণ</span
-                    >
-                  </div>
-                  <div class="text-xs text-gray-500 mt-1">
-                    ৩ নং কিস্তি • ৳১,৮০০
-                  </div>
-                  <div class="grid grid-cols-2 gap-2 mt-3">
-                    <div
-                      class="text-center text-xs py-2 rounded-full bg-red-600 text-white"
-                    >
-                      প্রত্যাখ্যান
+                  <div class="dp-kpi" style="--bg: #eef4ff; --fg: #2563eb">
+                    <div class="dp-ic">
+                      <svg
+                        width="18"
+                        height="18"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                        style="flex: none"
+                      >
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                        <circle cx="9" cy="7" r="4" />
+                        <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                      </svg>
                     </div>
-                    <div
-                      class="text-center text-xs py-2 rounded-full bg-green-700 text-white"
-                    >
-                      অনুমোদন
+                    <div class="text-[13px] text-gray-600 mt-2 leading-snug">
+                      মোট সদস্য
+                    </div>
+                    <div class="text-xl font-bold leading-tight">৩২৪</div>
+                    <div class="mt-2">
+                      <svg
+                        viewBox="0 0 120 30"
+                        preserveAspectRatio="none"
+                        aria-hidden="true"
+                        style="display: block; width: 100%; height: 26px"
+                      >
+                        <defs>
+                          <linearGradient id="sg2" x1="0" x2="0" y1="0" y2="1">
+                            <stop
+                              offset="0"
+                              stop-color="#2563eb"
+                              stop-opacity=".3"
+                            />
+                            <stop
+                              offset="1"
+                              stop-color="#2563eb"
+                              stop-opacity="0"
+                            />
+                          </linearGradient>
+                        </defs>
+                        <path
+                          d="M0,12.4 C12,12.4 12,11.3 24,11.3 C36,11.3 36,10.3 48,10.3 C60,10.3 60,9.3 72,9.3 C84,9.3 84,7.6 96,7.6 C108,7.6 108,6 120,6 L120,30 L0,30 Z"
+                          fill="url(#sg2)"
+                        />
+                        <path
+                          d="M0,12.4 C12,12.4 12,11.3 24,11.3 C36,11.3 36,10.3 48,10.3 C60,10.3 60,9.3 72,9.3 C84,9.3 84,7.6 96,7.6 C108,7.6 108,6 120,6"
+                          fill="none"
+                          stroke="#2563eb"
+                          stroke-width="2.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          vector-effect="non-scaling-stroke"
+                        />
+                      </svg>
                     </div>
                   </div>
+                  <div class="dp-kpi" style="--bg: #fff7e6; --fg: #b45309">
+                    <div class="dp-ic">
+                      <svg
+                        width="18"
+                        height="18"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                        style="flex: none"
+                      >
+                        <path d="M8 2v4" />
+                        <path d="M16 2v4" />
+                        <rect width="18" height="18" x="3" y="4" rx="2" />
+                        <path d="M3 10h18" />
+                        <path d="M8 14h.01" />
+                        <path d="M12 14h.01" />
+                        <path d="M16 14h.01" />
+                        <path d="M8 18h.01" />
+                        <path d="M12 18h.01" />
+                        <path d="M16 18h.01" />
+                      </svg>
+                    </div>
+                    <div class="text-[13px] text-gray-600 mt-2 leading-snug">
+                      এ মাসের আদায়
+                    </div>
+                    <div class="text-xl font-bold leading-tight">৳৮৫,৪০০</div>
+                  </div>
+                  <div class="dp-kpi" style="--bg: #fff1ef; --fg: #cc4a3a">
+                    <div class="dp-ic">
+                      <svg
+                        width="18"
+                        height="18"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                        style="flex: none"
+                      >
+                        <circle cx="12" cy="12" r="10" />
+                        <polyline points="12 6 12 12 16 14" />
+                      </svg>
+                    </div>
+                    <div class="text-[13px] text-gray-600 mt-2 leading-snug">
+                      অনুমোদনের অপেক্ষায়
+                    </div>
+                    <div class="text-xl font-bold leading-tight">৳১,৯৫০</div>
+                  </div>
+                  <div class="dp-kpi" style="--bg: #e8f7f5; --fg: #0f766e">
+                    <div class="dp-ic">
+                      <svg
+                        width="18"
+                        height="18"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                        style="flex: none"
+                      >
+                        <path
+                          d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"
+                        />
+                        <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" />
+                      </svg>
+                    </div>
+                    <div class="text-[13px] text-gray-600 mt-2 leading-snug">
+                      হাতে থাকা মূলধন
+                    </div>
+                    <div class="text-xl font-bold leading-tight">৳১৮৩,৫০০</div>
+                  </div>
                 </div>
-                <div class="grid grid-cols-5 gap-1.5 text-[10px] text-center">
-                  <div class="py-2 rounded-lg bg-green-700 text-white">
-                    জানু ✓
-                  </div>
-                  <div class="py-2 rounded-lg bg-green-700 text-white">
-                    ফেব্রু ✓
-                  </div>
-                  <div class="py-2 rounded-lg bg-amber-500">মার্চ</div>
-                  <div class="py-2 rounded-lg bg-gray-200 text-gray-600">
-                    এপ্রিল
-                  </div>
-                  <div class="py-2 rounded-lg bg-gray-200 text-gray-600">
-                    মে
-                  </div>
-                </div>
+              </div>
+            </div>
+            <div
+              class="hidden md:flex absolute -bottom-5 -left-6 items-center gap-3 bg-white rounded-2xl border border-gray-100 shadow-xl px-4 py-3"
+            >
+              <span
+                class="w-9 h-9 rounded-full bg-green-700 text-white grid place-items-center"
+                ><svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  style="flex: none"
+                >
+                  <path d="M20 6 9 17l-5-5" /></svg
+              ></span>
+              <div>
+                <div class="text-sm font-semibold">রহিমা বেগম</div>
+                <div class="text-xs text-gray-500">৳১,৯৫০ জমা অনুমোদিত</div>
               </div>
             </div>
           </div>
@@ -540,8 +803,30 @@
           <p class="mt-3 text-gray-600 text-lg max-w-2xl">
             সমিতির প্রতিদিনের কাজ যেভাবে চলে, সফটওয়্যার ঠিক সেভাবেই সাজানো।
           </p>
-          <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="mt-10 grid sm:grid-cols-2 gap-5">
             <div class="bg-white rounded-3xl border border-gray-100 p-6">
+              <div
+                class="rounded-2xl bg-[#f8f9fb] border border-gray-100 p-3 mb-5 space-y-2"
+              >
+                <div class="dp-card p-3 flex justify-between items-center">
+                  <div>
+                    <div class="font-semibold">রহিমা বেগম</div>
+                    <div class="text-[13px] text-gray-500">
+                      M-১০০১ • ২/১০ কিস্তি
+                    </div>
+                  </div>
+                  <div class="text-right">
+                    <div class="font-bold">৳১৪,০০০</div>
+                    <div class="text-[13px] text-gray-500">ঋণের অবশিষ্ট</div>
+                  </div>
+                </div>
+                <div
+                  class="flex justify-between items-center text-[13px] text-gray-600 px-1"
+                >
+                  <span>ঋণ ৳১৫,০০০ • মেয়াদ ১০ মাস</span
+                  ><b class="text-brand">কিস্তি ৳১,৭৫০</b>
+                </div>
+              </div>
               <h3 class="text-lg font-bold text-brand">সদস্য ও ঋণ</h3>
               <ul class="mt-4 space-y-2.5 text-gray-700">
                 <li>✓ সদস্যের নাম, ঠিকানা, ছবি ও কাগজপত্র</li>
@@ -550,6 +835,34 @@
               </ul>
             </div>
             <div class="bg-white rounded-3xl border border-gray-100 p-6">
+              <div
+                class="rounded-2xl bg-[#f8f9fb] border border-gray-100 p-3 mb-5 space-y-2"
+              >
+                <div class="dp-card p-3">
+                  <div class="flex justify-between items-center">
+                    <b>রহিমা বেগম</b
+                    ><span
+                      class="text-xs px-2 py-0.5 rounded-full bg-amber-100 text-amber-700"
+                      >অপেক্ষমাণ</span
+                    >
+                  </div>
+                  <div class="text-[13px] text-gray-500 mt-1">
+                    ৩ নং কিস্তি • ৳১,৯৫০
+                  </div>
+                  <div class="grid grid-cols-2 gap-2 mt-3">
+                    <div
+                      class="text-center text-[13px] font-semibold py-2 rounded-full bg-red-600 text-white"
+                    >
+                      প্রত্যাখ্যান
+                    </div>
+                    <div
+                      class="text-center text-[13px] font-semibold py-2 rounded-full bg-green-700 text-white"
+                    >
+                      অনুমোদন
+                    </div>
+                  </div>
+                </div>
+              </div>
               <h3 class="text-lg font-bold text-brand">আদায় ও অনুমোদন</h3>
               <ul class="mt-4 space-y-2.5 text-gray-700">
                 <li>✓ ফিল্ড কর্মী মোবাইল থেকে জমা দেন</li>
@@ -559,6 +872,63 @@
               </ul>
             </div>
             <div class="bg-white rounded-3xl border border-gray-100 p-6">
+              <div
+                class="rounded-2xl bg-[#f8f9fb] border border-gray-100 p-3 mb-5 space-y-2"
+              >
+                <div class="dp-card p-3">
+                  <div class="font-semibold">আব্দুল করিম</div>
+                  <div class="text-[13px] text-gray-500">
+                    ২ মাসের কিস্তি বকেয়া
+                  </div>
+                  <div class="text-[13px] mt-1 text-brand">
+                    সর্বশেষ কিস্তি জমা: অক্টো মাস
+                  </div>
+                </div>
+                <div class="dp-card p-3 flex justify-between items-center">
+                  <div>
+                    <div class="text-[13px] text-gray-500">
+                      সদস্যের সঞ্চয় জমা
+                    </div>
+                    <div class="font-bold">৳৬২,৪০০</div>
+                  </div>
+                  <div class="w-24">
+                    <svg
+                      viewBox="0 0 120 30"
+                      preserveAspectRatio="none"
+                      aria-hidden="true"
+                      style="display: block; width: 100%; height: 28px"
+                    >
+                      <defs>
+                        <linearGradient id="sg3" x1="0" x2="0" y1="0" y2="1">
+                          <stop
+                            offset="0"
+                            stop-color="#7c3aed"
+                            stop-opacity=".3"
+                          />
+                          <stop
+                            offset="1"
+                            stop-color="#7c3aed"
+                            stop-opacity="0"
+                          />
+                        </linearGradient>
+                      </defs>
+                      <path
+                        d="M0,17.9 C12,17.9 12,15.7 24,15.7 C36,15.7 36,16.3 48,16.3 C60,16.3 60,11.9 72,11.9 C84,11.9 84,9.8 96,9.8 C108,9.8 108,6 120,6 L120,30 L0,30 Z"
+                        fill="url(#sg3)"
+                      />
+                      <path
+                        d="M0,17.9 C12,17.9 12,15.7 24,15.7 C36,15.7 36,16.3 48,16.3 C60,16.3 60,11.9 72,11.9 C84,11.9 84,9.8 96,9.8 C108,9.8 108,6 120,6"
+                        fill="none"
+                        stroke="#7c3aed"
+                        stroke-width="2.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        vector-effect="non-scaling-stroke"
+                      />
+                    </svg>
+                  </div>
+                </div>
+              </div>
               <h3 class="text-lg font-bold text-brand">সঞ্চয় ও বকেয়া</h3>
               <ul class="mt-4 space-y-2.5 text-gray-700">
                 <li>✓ সদস্যের সঞ্চয় জমা</li>
@@ -568,6 +938,24 @@
               </ul>
             </div>
             <div class="bg-white rounded-3xl border border-gray-100 p-6">
+              <div
+                class="rounded-2xl bg-[#f8f9fb] border border-gray-100 p-3 mb-5 space-y-2"
+              >
+                <div class="dp-card p-3 text-[14px]">
+                  <div class="font-semibold text-brand">ঋণের আসল</div>
+                  <div class="dp-bar mt-2 mb-1"><i style="width: 53%"></i></div>
+                  <div class="text-[13px] text-gray-500 mb-1">৫৩% আদায়</div>
+                  <div class="flex justify-between py-1">
+                    <span>প্রদান</span><b>৳৩৫,০০০</b>
+                  </div>
+                  <div class="flex justify-between py-1 text-green-700">
+                    <span>আদায়</span><b>৳১৮,৫০০</b>
+                  </div>
+                  <div class="flex justify-between py-1 text-red-700">
+                    <span>বাকি</span><b>৳১৬,৫০০</b>
+                  </div>
+                </div>
+              </div>
               <h3 class="text-lg font-bold text-brand">হিসাব ও নিরাপত্তা</h3>
               <ul class="mt-4 space-y-2.5 text-gray-700">
                 <li>✓ বিনিয়োগ, খরচ, মূলধন ও নিট মুনাফা</li>
@@ -674,6 +1062,60 @@
           </h2>
           <div class="mt-10 grid md:grid-cols-2 gap-6">
             <div class="bg-white rounded-3xl border border-gray-100 p-8">
+              <div
+                class="rounded-2xl bg-[#f8f9fb] border border-gray-100 p-3 mb-5 space-y-2"
+              >
+                <div class="grid grid-cols-2 gap-2.5">
+                  <div class="dp-kpi" style="--bg: #fff1ef; --fg: #cc4a3a">
+                    <div class="dp-ic">
+                      <svg
+                        width="18"
+                        height="18"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                        style="flex: none"
+                      >
+                        <circle cx="12" cy="12" r="10" />
+                        <polyline points="12 6 12 12 16 14" />
+                      </svg>
+                    </div>
+                    <div class="text-[13px] text-gray-600 mt-2 leading-snug">
+                      অনুমোদনের অপেক্ষায়
+                    </div>
+                    <div class="text-xl font-bold leading-tight">৳১,৯৫০</div>
+                  </div>
+                  <div class="dp-kpi" style="--bg: #e8f7f5; --fg: #0f766e">
+                    <div class="dp-ic">
+                      <svg
+                        width="18"
+                        height="18"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                        style="flex: none"
+                      >
+                        <path
+                          d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"
+                        />
+                        <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" />
+                      </svg>
+                    </div>
+                    <div class="text-[13px] text-gray-600 mt-2 leading-snug">
+                      হাতে থাকা মূলধন
+                    </div>
+                    <div class="text-xl font-bold leading-tight">৳১৮৩,৫০০</div>
+                  </div>
+                </div>
+              </div>
               <div class="text-sm font-semibold text-brand">অ্যাডমিন</div>
               <h3 class="text-2xl font-bold mt-1">পুরো সমিতির নিয়ন্ত্রণ</h3>
               <ul class="mt-5 space-y-3 text-gray-700">
@@ -684,6 +1126,52 @@
               </ul>
             </div>
             <div class="bg-white rounded-3xl border border-gray-100 p-8">
+              <div
+                class="rounded-2xl bg-[#f8f9fb] border border-gray-100 p-3 mb-5 space-y-2"
+              >
+                <div class="grid grid-cols-5 gap-1.5 text-[13px] text-center">
+                  <div class="py-2 rounded-xl bg-green-700 text-white">
+                    <div class="font-semibold">সেপ্টে</div>
+                    <div class="text-[12px]">✓ জমা</div>
+                  </div>
+                  <div class="py-2 rounded-xl bg-green-700 text-white">
+                    <div class="font-semibold">অক্টো</div>
+                    <div class="text-[12px]">✓ জমা</div>
+                  </div>
+                  <div class="py-2 rounded-xl bg-amber-500">
+                    <div class="font-semibold">নভে</div>
+                    <div class="text-[12px]">অপেক্ষমাণ</div>
+                  </div>
+                  <div class="py-2 rounded-xl bg-black/5 text-gray-600">
+                    <div class="font-semibold">ডিসে</div>
+                    <div class="text-[12px]">আসন্ন</div>
+                  </div>
+                  <div class="py-2 rounded-xl bg-black/5 text-gray-600">
+                    <div class="font-semibold">জানু</div>
+                    <div class="text-[12px]">আসন্ন</div>
+                  </div>
+                </div>
+                <div
+                  class="inline-flex w-full items-center justify-center gap-2 py-2.5 rounded-full bg-brand text-white text-[14px] font-semibold"
+                >
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    style="flex: none"
+                  >
+                    <rect width="20" height="12" x="2" y="6" rx="2" />
+                    <circle cx="12" cy="12" r="2" />
+                    <path d="M6 12h.01M18 12h.01" /></svg
+                  >টাকা আদায়
+                </div>
+              </div>
               <div class="text-sm font-semibold text-brand">ফিল্ড কর্মী</div>
               <h3 class="text-2xl font-bold mt-1">মাঠে সহজ আদায়</h3>
               <ul class="mt-5 space-y-3 text-gray-700">
@@ -747,7 +1235,387 @@
           </p>
         </div>
 
-        <div class="mt-10 grid md:grid-cols-2 gap-5 max-w-3xl mx-auto">
+        <a
+          href="https://demo.kistiplus.com/"
+          target="_blank"
+          rel="noopener"
+          aria-label="লাইভ ডেমো খুলুন"
+          class="group relative block mt-10 max-w-4xl mx-auto"
+        >
+          <div
+            class="absolute -inset-4 bg-brand/10 rounded-[3rem] blur-2xl"
+          ></div>
+          <div
+            class="relative rounded-3xl border border-gray-200 bg-[#f8f9fb] shadow-xl overflow-hidden transition group-hover:shadow-2xl"
+          >
+            <div
+              class="bg-white px-4 py-3 border-b border-gray-100 flex justify-between items-center"
+            >
+              <span class="flex items-center gap-2 font-bold"
+                ><svg
+                  viewBox="0 0 1024 1024"
+                  class="w-5 h-5"
+                  aria-hidden="true"
+                >
+                  <path
+                    transform="matrix(0 5.4377 -3.5136 0 1034.5 4.733)"
+                    d="m-0.8704 138.12 59.656 156.14 69.172 0.17399 59.486-156.33h-187.93c-0.12714 0.00444-0.25398 0-0.38037 0l-0.0025143 0.02056zm1.1034-31.605h119.54l-59.768-103.52-59.767 103.52z"
+                    fill="#cc4a3a"
+                  /></svg
+                >কিস্তিপ্লাস</span
+              >
+              <span class="text-xs text-gray-400">অ্যাডমিন</span>
+            </div>
+            <div class="flex">
+              <div
+                class="hidden sm:block w-48 shrink-0 bg-white border-r border-gray-100 p-3 space-y-1.5"
+              >
+                <div
+                  class="flex items-center gap-2.5 px-3 py-2 rounded-2xl border text-[13px] font-medium bg-brand-soft text-brand border-red-200"
+                >
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    style="flex: none"
+                  >
+                    <rect width="7" height="9" x="3" y="3" rx="1" />
+                    <rect width="7" height="5" x="14" y="3" rx="1" />
+                    <rect width="7" height="9" x="14" y="12" rx="1" />
+                    <rect width="7" height="5" x="3" y="16" rx="1" /></svg
+                  ><span class="flex-1">ড্যাশবোর্ড</span>
+                </div>
+                <div
+                  class="flex items-center gap-2.5 px-3 py-2 rounded-2xl border text-[13px] font-medium bg-white text-gray-600 border-gray-100"
+                >
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    style="flex: none"
+                  >
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                    <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg
+                  ><span class="flex-1">সদস্য</span>
+                </div>
+                <div
+                  class="flex items-center gap-2.5 px-3 py-2 rounded-2xl border text-[13px] font-medium bg-white text-gray-600 border-gray-100"
+                >
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    style="flex: none"
+                  >
+                    <path d="M5 12h14" />
+                    <path d="M12 5v14" /></svg
+                  ><span class="flex-1">নতুন ঋণ</span>
+                </div>
+                <div
+                  class="flex items-center gap-2.5 px-3 py-2 rounded-2xl border text-[13px] font-medium bg-white text-gray-600 border-gray-100"
+                >
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    style="flex: none"
+                  >
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="m9 12 2 2 4-4" /></svg
+                  ><span class="flex-1">অনুমোদন</span
+                  ><span
+                    class="bg-brand text-white text-[11px] rounded-full px-1.5"
+                    >১</span
+                  >
+                </div>
+                <div
+                  class="flex items-center gap-2.5 px-3 py-2 rounded-2xl border text-[13px] font-medium bg-white text-gray-600 border-gray-100"
+                >
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    style="flex: none"
+                  >
+                    <path
+                      d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"
+                    />
+                    <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" /></svg
+                  ><span class="flex-1">তহবিল</span>
+                </div>
+                <div
+                  class="flex items-center gap-2.5 px-3 py-2 rounded-2xl border text-[13px] font-medium bg-white text-gray-600 border-gray-100"
+                >
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    style="flex: none"
+                  >
+                    <path
+                      d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5z"
+                    />
+                    <path d="M2 9v1c0 1.1.9 2 2 2h1" />
+                    <path d="M16 11h.01" /></svg
+                  ><span class="flex-1">সঞ্চয়</span>
+                </div>
+                <div
+                  class="flex items-center gap-2.5 px-3 py-2 rounded-2xl border text-[13px] font-medium bg-white text-gray-600 border-gray-100"
+                >
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    style="flex: none"
+                  >
+                    <path
+                      d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"
+                    />
+                    <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+                    <path d="M10 9H8" />
+                    <path d="M16 13H8" />
+                    <path d="M16 17H8" /></svg
+                  ><span class="flex-1">বকেয়া</span>
+                </div>
+              </div>
+              <div class="flex-1 min-w-0 p-4 space-y-3">
+                <div class="text-lg font-bold">ড্যাশবোর্ড</div>
+                <div class="grid grid-cols-3 gap-2.5">
+                  <div class="dp-kpi" style="--bg: #ecfdf3; --fg: #15803d">
+                    <div class="dp-ic">
+                      <svg
+                        width="18"
+                        height="18"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                        style="flex: none"
+                      >
+                        <path d="M8 2v4" />
+                        <path d="M16 2v4" />
+                        <rect width="18" height="18" x="3" y="4" rx="2" />
+                        <path d="M3 10h18" />
+                        <path d="m9 16 2 2 4-4" />
+                      </svg>
+                    </div>
+                    <div class="text-[13px] text-gray-600 mt-2 leading-snug">
+                      আজকের আদায়
+                    </div>
+                    <div class="text-[15px] sm:text-xl font-bold leading-tight">
+                      ৳১২,৫০০
+                    </div>
+                  </div>
+                  <div class="dp-kpi" style="--bg: #f5f0ff; --fg: #7c3aed">
+                    <div class="dp-ic">
+                      <svg
+                        width="18"
+                        height="18"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                        style="flex: none"
+                      >
+                        <path
+                          d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5z"
+                        />
+                        <path d="M2 9v1c0 1.1.9 2 2 2h1" />
+                        <path d="M16 11h.01" />
+                      </svg>
+                    </div>
+                    <div class="text-[13px] text-gray-600 mt-2 leading-snug">
+                      মোট সঞ্চয় জমা
+                    </div>
+                    <div class="text-[15px] sm:text-xl font-bold leading-tight">
+                      ৳৬২,৪০০
+                    </div>
+                    <div class="mt-2">
+                      <svg
+                        viewBox="0 0 120 30"
+                        preserveAspectRatio="none"
+                        aria-hidden="true"
+                        style="display: block; width: 100%; height: 26px"
+                      >
+                        <defs>
+                          <linearGradient id="sg4" x1="0" x2="0" y1="0" y2="1">
+                            <stop
+                              offset="0"
+                              stop-color="#7c3aed"
+                              stop-opacity=".3"
+                            />
+                            <stop
+                              offset="1"
+                              stop-color="#7c3aed"
+                              stop-opacity="0"
+                            />
+                          </linearGradient>
+                        </defs>
+                        <path
+                          d="M0,17.9 C12,17.9 12,15.7 24,15.7 C36,15.7 36,16.3 48,16.3 C60,16.3 60,11.9 72,11.9 C84,11.9 84,9.8 96,9.8 C108,9.8 108,6 120,6 L120,30 L0,30 Z"
+                          fill="url(#sg4)"
+                        />
+                        <path
+                          d="M0,17.9 C12,17.9 12,15.7 24,15.7 C36,15.7 36,16.3 48,16.3 C60,16.3 60,11.9 72,11.9 C84,11.9 84,9.8 96,9.8 C108,9.8 108,6 120,6"
+                          fill="none"
+                          stroke="#7c3aed"
+                          stroke-width="2.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          vector-effect="non-scaling-stroke"
+                        />
+                      </svg>
+                    </div>
+                  </div>
+                  <div class="dp-kpi" style="--bg: #fff7e6; --fg: #b45309">
+                    <div class="dp-ic">
+                      <svg
+                        width="18"
+                        height="18"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                        style="flex: none"
+                      >
+                        <path
+                          d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"
+                        />
+                        <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+                        <path d="M10 9H8" />
+                        <path d="M16 13H8" />
+                        <path d="M16 17H8" />
+                      </svg>
+                    </div>
+                    <div class="text-[13px] text-gray-600 mt-2 leading-snug">
+                      বকেয়া সদস্য
+                    </div>
+                    <div class="text-[15px] sm:text-xl font-bold leading-tight">
+                      ১২
+                    </div>
+                  </div>
+                </div>
+                <div class="grid sm:grid-cols-2 gap-3">
+                  <div>
+                    <div class="font-semibold mb-2 text-[15px]">
+                      সদস্যদের সংক্ষিপ্ত তালিকা
+                    </div>
+                    <div class="space-y-2">
+                      <div
+                        class="dp-card p-3 flex justify-between items-center"
+                      >
+                        <div>
+                          <div class="font-semibold">রহিমা বেগম</div>
+                          <div class="text-[13px] text-gray-500">
+                            M-১০০১ • ২/১০ কিস্তি
+                          </div>
+                        </div>
+                        <div class="text-right">
+                          <div class="font-bold">৳১৪,০০০</div>
+                          <div class="text-[13px] text-gray-500">
+                            ঋণের অবশিষ্ট
+                          </div>
+                        </div>
+                      </div>
+                      <div
+                        class="dp-card p-3 flex justify-between items-center"
+                      >
+                        <div>
+                          <div class="font-semibold">আব্দুল করিম</div>
+                          <div class="text-[13px] text-gray-500">
+                            M-১০০২ • ১/১০ কিস্তি
+                          </div>
+                        </div>
+                        <div class="text-right">
+                          <div class="font-bold">৳২০,৯৯৯</div>
+                          <div class="text-[13px] text-gray-500">
+                            ঋণের অবশিষ্ট
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="hidden sm:block">
+                    <div class="font-semibold mb-2 text-[15px]">হিসাব খাতা</div>
+                    <div class="dp-card p-3 text-[14px]">
+                      <div class="flex justify-between py-1 text-red-700">
+                        <span>ডেবিট: ঋণ প্রদান</span><b>৳৩৫,০০০</b>
+                      </div>
+                      <div class="flex justify-between py-1 text-red-700">
+                        <span>ডেবিট: খরচ</span><b>৳৫,০০০</b>
+                      </div>
+                      <div class="flex justify-between py-1 text-green-700">
+                        <span>ক্রেডিট: বিনিয়োগ</span><b>৳২০০,০০০</b>
+                      </div>
+                      <div class="flex justify-between py-1 text-green-700">
+                        <span>ক্রেডিট: কিস্তি আদায়</span><b>৳১৮,৫০০</b>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <span
+            class="absolute bottom-4 right-4 sm:bottom-6 sm:right-6 bg-brand group-hover:bg-brand-dark text-white text-sm font-semibold px-4 py-2 rounded-full shadow-lg"
+            >লাইভ ডেমো খুলুন ↗</span
+          >
+        </a>
+
+        <div class="mt-8 grid md:grid-cols-2 gap-5 max-w-3xl mx-auto">
           <!-- Admin -->
           <div class="rounded-3xl border border-gray-200 p-6">
             <div class="text-sm font-semibold text-brand">অ্যাডমিন হিসেবে</div>
@@ -845,7 +1713,7 @@
           <a
             href="#order"
             class="inline-block mt-5 font-semibold text-brand hover:underline"
-            >পছন্দ হলে সিট নিশ্চিত করুন →</a
+            >পছন্দ হলে ফ্রি-তে শুরু করুন →</a
           >
         </div>
       </section>
@@ -888,7 +1756,7 @@
             <a
               href="#order"
               class="mt-6 inline-block px-6 py-3.5 rounded-full bg-brand hover:bg-brand-dark text-white font-semibold"
-              >সিট নিশ্চিত করুন</a
+              >ফ্রি-তে শুরু করুন</a
             >
           </div>
           <div class="lg:col-span-3">
@@ -953,7 +1821,7 @@
         >
           <div class="text-white">
             <h2 class="text-3xl md:text-4xl font-bold leading-tight">
-              ফাউন্ডিং পার্টনার হিসেবে<br />আপনার সিট নিশ্চিত করুন
+              ফাউন্ডিং পার্টনার হিসেবে<br />ফ্রি-তে শুরু করুন
             </h2>
             <p class="mt-4 text-gray-400 text-lg">
               প্রথম ২০টি সমিতির সেটআপ ফি ফ্রি। আবেদন আগে আসলে আগে দেখা হবে। সব
@@ -1150,193 +2018,244 @@
         </div>
       </section>
 
-      <!-- FAQ -->
-      <section id="faq" class="max-w-3xl mx-auto px-5 py-20">
-        <h2 class="text-3xl md:text-4xl font-bold text-center">
-          সাধারণ প্রশ্ন
-        </h2>
-        <div class="mt-10 divide-y divide-gray-200 border-y border-gray-200">
-          <details class="py-5">
-            <summary
-              class="flex justify-between items-center font-semibold text-lg"
-            >
-              মোবাইলে চালানো যায়?<span class="chev transition text-brand"
-                >▾</span
-              >
-            </summary>
-            <p class="mt-3 text-gray-600">
-              হ্যাঁ। ফোনের ব্রাউজারেই চলে, আলাদা অ্যাপ ইনস্টল করতে হয় না।
-              কম্পিউটারেও একই সফটওয়্যার চলে।
-            </p>
-          </details>
-          <details class="py-5">
-            <summary
-              class="flex justify-between items-center font-semibold text-lg"
-            >
-              আমাদের সুদের নিয়ম কি বদলানো যায়?<span
-                class="chev transition text-brand"
-                >▾</span
-              >
-            </summary>
-            <p class="mt-3 text-gray-600">
-              ডেমোতে সুদ ও মেয়াদের একটি নির্দিষ্ট নিয়ম আছে। আপনার সমিতির নিয়ম
-              অনুযায়ী কীভাবে সাজানো যাবে, ডেমোতে আলোচনা করব।
-            </p>
-          </details>
-          <details class="py-5">
-            <summary
-              class="flex justify-between items-center font-semibold text-lg"
-            >
-              তথ্য কোথায় থাকে? ইন্টারনেট ছাড়া চলবে?<span
-                class="chev transition text-brand"
-                >▾</span
-              >
-            </summary>
-            <p class="mt-3 text-gray-600">
-              কিস্তিপ্লাস একটি ক্লাউড সফটওয়্যার। আপনার তথ্য জার্মানির হাই-স্পিড
-              ক্লাউড সার্ভারে থাকে। তাই ব্যবহার করতে ইন্টারনেট সংযোগ লাগে।
-            </p>
-          </details>
-          <details class="py-5">
-            <summary
-              class="flex justify-between items-center font-semibold text-lg"
-            >
-              তথ্য কি নিরাপদ?<span class="chev transition text-brand">▾</span>
-            </summary>
-            <p class="mt-3 text-gray-600">
-              অ্যাডমিন ও ফিল্ড কর্মীর আলাদা লগইন থাকে এবং গুরুত্বপূর্ণ কাজে
-              পাসওয়ার্ড নিশ্চিতকরণ লাগে। নিরাপত্তা ব্যবস্থার বিস্তারিত ডেমোতে
-              জানানো হবে।
-            </p>
-          </details>
-          <details class="py-5">
-            <summary
-              class="flex justify-between items-center font-semibold text-lg"
-            >
-              খরচ কত?<span class="chev transition text-brand">▾</span>
-            </summary>
-            <p class="mt-3 text-gray-600">
-              মাসিক ফি সদস্য সংখ্যা অনুযায়ী ৩০০ জন পর্যন্ত ৳৫০০, ১,০০০ জন
-              পর্যন্ত ৳৮০০, ৩,০০০ জন পর্যন্ত ৳১,৫০০। এককালীন সেটআপ ফি সাধারণত
-              ৳২৫,০০০, তবে প্রথম ২০টি সমিতির জন্য ফ্রি।
-            </p>
-          </details>
-          <details class="py-5">
-            <summary
-              class="flex justify-between items-center font-semibold text-lg"
-            >
-              অফারটা কীভাবে কাজ করে?<span class="chev transition text-brand"
-                >▾</span
-              >
-            </summary>
-            <p class="mt-3 text-gray-600">
-              প্রথম ২০টি সমিতির জন্য সেটআপ ফি ফ্রি। আগে আসলে আগে সুযোগ, তবে আমরা
-              আবেদন যাচাই করে সিট নিশ্চিত করি। মাসিক ফি সব ক্ষেত্রেই প্রযোজ্য।
-            </p>
-          </details>
-          <details class="py-5">
-            <summary
-              class="flex justify-between items-center font-semibold text-lg"
-            >
-              আমার তথ্যের মালিক কে? বন্ধ করলে কী হয়?<span
-                class="chev transition text-brand"
-                >▾</span
-              >
-            </summary>
-            <p class="mt-3 text-gray-600">
-              তথ্যের মালিক আপনার সমিতি। চাইলে যেকোনো সময় সেবা বন্ধ করতে পারেন,
-              ৩০ দিন আগে জানালেই হবে। বন্ধের পর ৩০ দিন আপনার তথ্যের কপি নেওয়া
-              যাবে।
-            </p>
-          </details>
-        </div>
-      </section>
-      <!-- TERMS -->
+      <!-- FAQ + TERMS (one section, two tabs) -->
       <section
-        id="terms"
-        class="bg-gray-50 border-t border-gray-100 scroll-mt-16"
+        id="faq"
+        class="bg-gray-50 border-y border-gray-100 scroll-mt-16"
       >
-        <div class="max-w-3xl mx-auto px-5 py-20">
-          <h2 class="text-3xl font-bold text-center">শর্তাবলী ও গোপনীয়তা</h2>
-          <div class="mt-8 divide-y divide-gray-200 border-y border-gray-200">
-            <details class="py-5">
-              <summary
-                class="flex justify-between items-center font-semibold text-lg"
+        <span id="terms" class="block scroll-mt-16"></span>
+        <div class="max-w-6xl mx-auto px-5 py-20 grid lg:grid-cols-3 gap-10">
+          <div>
+            <h2 class="text-3xl md:text-4xl font-bold leading-tight">
+              প্রশ্নোত্তর ও শর্তাবলী
+            </h2>
+            <p class="mt-3 text-gray-600 text-lg">
+              সাধারণ প্রশ্ন, সেবার শর্ত আর আপনার তথ্যের গোপনীয়তা, সব এক
+              জায়গায়।
+            </p>
+            <div
+              role="tablist"
+              aria-label="প্রশ্নোত্তর ও শর্তাবলী"
+              class="mt-6 flex lg:flex-col gap-2"
+            >
+              <button
+                type="button"
+                role="tab"
+                data-tab="faq"
+                aria-selected="true"
+                class="tabbtn on flex-1 lg:flex-none"
               >
-                অফারের নিয়ম<span class="chev transition text-brand">▾</span>
-              </summary>
-              <p class="mt-3 text-gray-600">
-                প্রথম ২০টি সমিতি সেটআপ ফি ফ্রি পাবে। আগে আসলে আগে সুযোগ, তবে
-                আমরা আবেদন যাচাই করে নির্বাচন করি। ফর্ম জমা দেওয়া সিট নিশ্চিতের
-                গ্যারান্টি নয়; নিশ্চিতকরণ হোয়াটসঅ্যাপে জানানো হবে। সিট পূর্ণ
-                হলে অফার বন্ধ হবে।
-              </p>
-            </details>
-            <details class="py-5">
-              <summary
-                class="flex justify-between items-center font-semibold text-lg"
+                সাধারণ প্রশ্ন
+              </button>
+              <button
+                type="button"
+                role="tab"
+                data-tab="terms"
+                aria-selected="false"
+                class="tabbtn flex-1 lg:flex-none"
               >
-                মূল্য ও পেমেন্ট<span class="chev transition text-brand">▾</span>
-              </summary>
-              <p class="mt-3 text-gray-600">
-                সেটআপ ফি ফ্রি শুধু অফারের সিটে। মাসিক ফি সব ক্ষেত্রে প্রযোজ্য
-                এবং মাসের শুরুতে পরিশোধ্য। অফারের সমিতির জন্য ১২ মাস মাসিক ফি
-                অপরিবর্তিত থাকবে। কাস্টমাইজেশন ও পুরোনো তথ্য তোলার কাজ আগে
-                জানিয়ে আলাদা খরচে করা হয়।
-              </p>
-            </details>
-            <details class="py-5">
-              <summary
-                class="flex justify-between items-center font-semibold text-lg"
-              >
-                আপনার তথ্য ও গোপনীয়তা<span class="chev transition text-brand"
-                  >▾</span
+                শর্তাবলী ও গোপনীয়তা
+              </button>
+            </div>
+            <a
+              href="https://wa.me/8801765692886?text=হ্যালো%20কিস্তিপ্লাস%20টিম,%20আমার%20একটি%20প্রশ্ন%20আছে।"
+              class="inline-block mt-6 font-semibold text-brand hover:underline"
+              >উত্তর পাননি? হোয়াটসঅ্যাপে লিখুন →</a
+            >
+          </div>
+          <div class="lg:col-span-2">
+            <div
+              data-panel="faq"
+              role="tabpanel"
+              class="bg-white rounded-3xl border border-gray-100 px-6 divide-y divide-gray-200"
+            >
+              <details class="py-5" open>
+                <summary
+                  class="flex justify-between items-center font-semibold text-lg"
                 >
-              </summary>
-              <p class="mt-3 text-gray-600">
-                সমিতির সব তথ্যের মালিক সমিতি নিজেই। আমরা কারও তথ্য বিক্রি বা
-                তৃতীয় পক্ষকে দিই না। সাপোর্টের প্রয়োজনে আপনার অনুমতিতেই তথ্য
-                দেখা হয়। তথ্য জার্মানির ক্লাউড সার্ভারে থাকে এবং নিয়মিত
-                ব্যাকআপ রাখা হয়।
-              </p>
-            </details>
-            <details class="py-5">
-              <summary
-                class="flex justify-between items-center font-semibold text-lg"
-              >
-                ফর্মের তথ্য<span class="chev transition text-brand">▾</span>
-              </summary>
-              <p class="mt-3 text-gray-600">
-                ফর্মে দেওয়া নাম, হোয়াটসঅ্যাপ নম্বর ও সংস্থার তথ্য শুধু আপনার
-                সাথে যোগাযোগ ও অফার জানানোর জন্য ব্যবহার হয়। হোয়াটসঅ্যাপে
-                বার্তা বন্ধ করতে বললেই বন্ধ করা হবে। ফর্ম প্রসেসিংয়ে Web3Forms
-                ও স্প্যাম ঠেকাতে hCaptcha ব্যবহার করা হয়।
-              </p>
-            </details>
-            <details class="py-5">
-              <summary
-                class="flex justify-between items-center font-semibold text-lg"
-              >
-                সেবা বন্ধ করা<span class="chev transition text-brand">▾</span>
-              </summary>
-              <p class="mt-3 text-gray-600">
-                যেকোনো সময় ৩০ দিন আগে জানিয়ে সেবা বন্ধ করা যায়। বন্ধের পর ৩০
-                দিন আপনার তথ্যের কপি নেওয়া যাবে, এরপর সার্ভার থেকে মুছে ফেলা
-                হয়।
-              </p>
-            </details>
-            <details class="py-5">
-              <summary
-                class="flex justify-between items-center font-semibold text-lg"
-              >
-                দায়িত্বের সীমা<span class="chev transition text-brand">▾</span>
-              </summary>
-              <p class="mt-3 text-gray-600">
-                কিস্তিপ্লাস হিসাব রাখার একটি টুল। এমআরএ, সমবায় অধিদপ্তরসহ
-                প্রযোজ্য আইন ও নিয়ম মানার দায়িত্ব সমিতির নিজের। ইন্টারনেট বা
-                সার্ভার প্রদানকারীর সমস্যায় সাময়িক বিঘ্ন ঘটতে পারে।
-              </p>
-            </details>
+                  মোবাইলে চালানো যায়?<span class="chev transition text-brand"
+                    >▾</span
+                  >
+                </summary>
+                <p class="mt-3 text-gray-600">
+                  হ্যাঁ। ফোনের ব্রাউজারেই চলে, আলাদা অ্যাপ ইনস্টল করতে হয় না।
+                  কম্পিউটারেও একই সফটওয়্যার চলে।
+                </p>
+              </details>
+              <details class="py-5">
+                <summary
+                  class="flex justify-between items-center font-semibold text-lg"
+                >
+                  আমাদের সুদের নিয়ম কি বদলানো যায়?<span
+                    class="chev transition text-brand"
+                    >▾</span
+                  >
+                </summary>
+                <p class="mt-3 text-gray-600">
+                  ডেমোতে সুদ ও মেয়াদের একটি নির্দিষ্ট নিয়ম আছে। আপনার সমিতির
+                  নিয়ম অনুযায়ী কীভাবে সাজানো যাবে, ডেমোতে আলোচনা করব।
+                </p>
+              </details>
+              <details class="py-5">
+                <summary
+                  class="flex justify-between items-center font-semibold text-lg"
+                >
+                  তথ্য কোথায় থাকে? ইন্টারনেট ছাড়া চলবে?<span
+                    class="chev transition text-brand"
+                    >▾</span
+                  >
+                </summary>
+                <p class="mt-3 text-gray-600">
+                  কিস্তিপ্লাস একটি ক্লাউড সফটওয়্যার। আপনার তথ্য জার্মানির
+                  হাই-স্পিড ক্লাউড সার্ভারে থাকে। তাই ব্যবহার করতে ইন্টারনেট
+                  সংযোগ লাগে।
+                </p>
+              </details>
+              <details class="py-5">
+                <summary
+                  class="flex justify-between items-center font-semibold text-lg"
+                >
+                  তথ্য কি নিরাপদ?<span class="chev transition text-brand"
+                    >▾</span
+                  >
+                </summary>
+                <p class="mt-3 text-gray-600">
+                  অ্যাডমিন ও ফিল্ড কর্মীর আলাদা লগইন থাকে এবং গুরুত্বপূর্ণ কাজে
+                  পাসওয়ার্ড নিশ্চিতকরণ লাগে। নিরাপত্তা ব্যবস্থার বিস্তারিত
+                  ডেমোতে জানানো হবে।
+                </p>
+              </details>
+              <details class="py-5">
+                <summary
+                  class="flex justify-between items-center font-semibold text-lg"
+                >
+                  খরচ কত?<span class="chev transition text-brand">▾</span>
+                </summary>
+                <p class="mt-3 text-gray-600">
+                  মাসিক ফি সদস্য সংখ্যা অনুযায়ী ৩০০ জন পর্যন্ত ৳৫০০, ১,০০০ জন
+                  পর্যন্ত ৳৮০০, ৩,০০০ জন পর্যন্ত ৳১,৫০০। এককালীন সেটআপ ফি
+                  সাধারণত ৳২৫,০০০, তবে প্রথম ২০টি সমিতির জন্য ফ্রি।
+                </p>
+              </details>
+              <details class="py-5">
+                <summary
+                  class="flex justify-between items-center font-semibold text-lg"
+                >
+                  অফারটা কীভাবে কাজ করে?<span class="chev transition text-brand"
+                    >▾</span
+                  >
+                </summary>
+                <p class="mt-3 text-gray-600">
+                  প্রথম ২০টি সমিতির জন্য সেটআপ ফি ফ্রি। আগে আসলে আগে সুযোগ, তবে
+                  আমরা আবেদন যাচাই করে সিট নিশ্চিত করি। মাসিক ফি সব ক্ষেত্রেই
+                  প্রযোজ্য।
+                </p>
+              </details>
+              <details class="py-5">
+                <summary
+                  class="flex justify-between items-center font-semibold text-lg"
+                >
+                  আমার তথ্যের মালিক কে? বন্ধ করলে কী হয়?<span
+                    class="chev transition text-brand"
+                    >▾</span
+                  >
+                </summary>
+                <p class="mt-3 text-gray-600">
+                  তথ্যের মালিক আপনার সমিতি। চাইলে যেকোনো সময় সেবা বন্ধ করতে
+                  পারেন, ৩০ দিন আগে জানালেই হবে। বন্ধের পর ৩০ দিন আপনার তথ্যের
+                  কপি নেওয়া যাবে।
+                </p>
+              </details>
+            </div>
+            <div
+              data-panel="terms"
+              role="tabpanel"
+              hidden
+              class="bg-white rounded-3xl border border-gray-100 px-6 divide-y divide-gray-200"
+            >
+              <details class="py-5" open>
+                <summary
+                  class="flex justify-between items-center font-semibold text-lg"
+                >
+                  অফারের নিয়ম<span class="chev transition text-brand">▾</span>
+                </summary>
+                <p class="mt-3 text-gray-600">
+                  প্রথম ২০টি সমিতি সেটআপ ফি ফ্রি পাবে। আগে আসলে আগে সুযোগ, তবে
+                  আমরা আবেদন যাচাই করে নির্বাচন করি। ফর্ম জমা দেওয়া সিট
+                  নিশ্চিতের গ্যারান্টি নয়; নিশ্চিতকরণ হোয়াটসঅ্যাপে জানানো হবে।
+                  সিট পূর্ণ হলে অফার বন্ধ হবে।
+                </p>
+              </details>
+              <details class="py-5">
+                <summary
+                  class="flex justify-between items-center font-semibold text-lg"
+                >
+                  মূল্য ও পেমেন্ট<span class="chev transition text-brand"
+                    >▾</span
+                  >
+                </summary>
+                <p class="mt-3 text-gray-600">
+                  সেটআপ ফি ফ্রি শুধু অফারের সিটে। মাসিক ফি সব ক্ষেত্রে প্রযোজ্য
+                  এবং মাসের শুরুতে পরিশোধ্য। অফারের সমিতির জন্য ১২ মাস মাসিক ফি
+                  অপরিবর্তিত থাকবে। কাস্টমাইজেশন ও পুরোনো তথ্য তোলার কাজ আগে
+                  জানিয়ে আলাদা খরচে করা হয়।
+                </p>
+              </details>
+              <details class="py-5">
+                <summary
+                  class="flex justify-between items-center font-semibold text-lg"
+                >
+                  আপনার তথ্য ও গোপনীয়তা<span class="chev transition text-brand"
+                    >▾</span
+                  >
+                </summary>
+                <p class="mt-3 text-gray-600">
+                  সমিতির সব তথ্যের মালিক সমিতি নিজেই। আমরা কারও তথ্য বিক্রি বা
+                  তৃতীয় পক্ষকে দিই না। সাপোর্টের প্রয়োজনে আপনার অনুমতিতেই তথ্য
+                  দেখা হয়। তথ্য জার্মানির ক্লাউড সার্ভারে থাকে এবং নিয়মিত
+                  ব্যাকআপ রাখা হয়।
+                </p>
+              </details>
+              <details class="py-5">
+                <summary
+                  class="flex justify-between items-center font-semibold text-lg"
+                >
+                  ফর্মের তথ্য<span class="chev transition text-brand">▾</span>
+                </summary>
+                <p class="mt-3 text-gray-600">
+                  ফর্মে দেওয়া নাম, হোয়াটসঅ্যাপ নম্বর ও সংস্থার তথ্য শুধু আপনার
+                  সাথে যোগাযোগ ও অফার জানানোর জন্য ব্যবহার হয়। হোয়াটসঅ্যাপে
+                  বার্তা বন্ধ করতে বললেই বন্ধ করা হবে। ফর্ম প্রসেসিংয়ে
+                  Web3Forms ও স্প্যাম ঠেকাতে hCaptcha ব্যবহার করা হয়।
+                </p>
+              </details>
+              <details class="py-5">
+                <summary
+                  class="flex justify-between items-center font-semibold text-lg"
+                >
+                  সেবা বন্ধ করা<span class="chev transition text-brand">▾</span>
+                </summary>
+                <p class="mt-3 text-gray-600">
+                  যেকোনো সময় ৩০ দিন আগে জানিয়ে সেবা বন্ধ করা যায়। বন্ধের পর
+                  ৩০ দিন আপনার তথ্যের কপি নেওয়া যাবে, এরপর সার্ভার থেকে মুছে
+                  ফেলা হয়।
+                </p>
+              </details>
+              <details class="py-5">
+                <summary
+                  class="flex justify-between items-center font-semibold text-lg"
+                >
+                  দায়িত্বের সীমা<span class="chev transition text-brand"
+                    >▾</span
+                  >
+                </summary>
+                <p class="mt-3 text-gray-600">
+                  কিস্তিপ্লাস হিসাব রাখার একটি টুল। এমআরএ, সমবায় অধিদপ্তরসহ
+                  প্রযোজ্য আইন ও নিয়ম মানার দায়িত্ব সমিতির নিজের। ইন্টারনেট বা
+                  সার্ভার প্রদানকারীর সমস্যায় সাময়িক বিঘ্ন ঘটতে পারে।
+                </p>
+              </details>
+            </div>
           </div>
         </div>
       </section>
@@ -1453,6 +2372,31 @@
           btn.textContent = btnText;
         }
       });
+
+      // ====== FAQ / TERMS TABS ======
+      const tabBtns = document.querySelectorAll("[data-tab]");
+      const showTab = (n) => {
+        tabBtns.forEach((b) => {
+          const on = b.dataset.tab === n;
+          b.classList.toggle("on", on);
+          b.setAttribute("aria-selected", on);
+        });
+        document
+          .querySelectorAll("[data-panel]")
+          .forEach((p) => (p.hidden = p.dataset.panel !== n));
+      };
+      tabBtns.forEach((b) =>
+        b.addEventListener("click", () => showTab(b.dataset.tab)),
+      );
+      // links to #terms / #faq (nav, footer, consent checkbox) open the right tab
+      document
+        .querySelectorAll('a[href="#terms"], a[href="#faq"]')
+        .forEach((a) =>
+          a.addEventListener("click", () =>
+            showTab(a.getAttribute("href").slice(1)),
+          ),
+        );
+      if (location.hash === "#terms") showTab("terms");
     </script>
     <script src="https://web3forms.com/client/script.js" async defer></script>
   </body>
