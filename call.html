@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Call</title>
+    <style>
+      :root {
+        --bg: #fff;
+        --fg: #111;
+        --btn: #1f3a5f;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #111;
+          --fg: #f2f2f2;
+          --btn: #3d6aa5;
+        }
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        font-family: Arial, sans-serif;
+        background: var(--bg);
+        color: var(--fg);
+      }
+      a.btn {
+        background: var(--btn);
+        color: #fff;
+        text-decoration: none;
+        padding: 16px 36px;
+        border-radius: 10px;
+        font-size: 20px;
+      }
+      #num {
+        font-size: 22px;
+        letter-spacing: 0.5px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="num"></div>
+    <a id="go" class="btn" href="#">📞 Call</a>
+    <script>
+      // number comes after the # (e.g. call.html#+8801712345678) so it is never sent to the server
+      var n = decodeURIComponent(location.hash.slice(1)).replace(/[\s-]/g, "");
+      if (/^\+?[0-9]{6,15}$/.test(n)) {
+        document.getElementById("num").textContent = n;
+        document.getElementById("go").href = "tel:" + n;
+        location.href = "tel:" + n;
+      } else {
+        document.getElementById("num").textContent = "Invalid number";
+        document.getElementById("go").style.display = "none";
+      }
+    </script>
+  </body>
+</html>
